@@ -1,0 +1,53 @@
+---
+title: "Pingwiny"
+author: "Ja"
+date: "2026-12-08"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    embed-resources: true
+bibliography: references.bib
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(palmerpenguins)
+library(kableExtra)
+library(plotly) 
+```
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
+
+## Bullets
+
+When you click the **Render** button a document will be generated that includes:
+
+- Content authored with markdown
+- Output from executable code
+
+## Code
+
+When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{#| echo: false}
+penguins %>%
+  group_by(species) %>%
+  summarise(
+    srednia_masa_g = mean(body_mass_g, na.rm = TRUE),
+    srednia_dlugosc_dzioba_mm = mean(bill_length_mm, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  kbl(
+    caption = "Średnia masa ciała i długość dzioba według gatunku",
+    digits = 1
+  ) %>%
+  kable_paper(c("striped", "hover"), full_width = FALSE)
+```
