@@ -1,5 +1,5 @@
 ---
-title: "Pingwiny"
+title: "Madagaskar"
 author: "Ja"
 date: "2026-12-08"
 format:
@@ -18,26 +18,19 @@ execute:
 library(tidyverse)
 library(palmerpenguins)
 library(kableExtra)
-library(plotly) 
+library(plotly)
 ```
----
 
-## Quarto
+## Charakterystyka zbioru danych
 
-Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
+* Zbiór danych `penguins` pochodzi z pakietu `palmerpenguins` [@palmerpenguins].
+* Liczba obserwacji w zbiorze wynosi `r nrow(penguins)`, a liczba zmiennych to `r ncol(penguins)`.
+* Badanie obejmuje trzy gatunki pingwinów z Archipelagu Palmera.
 
-## Bullets
+## Średnie wartości wybranych cech
 
-When you click the **Render** button a document will be generated that includes:
-
-- Content authored with markdown
-- Output from executable code
-
-## Code
-
-When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
-
-```{#| echo: false}
+```{r}
+#| echo: false
 penguins %>%
   group_by(species) %>%
   summarise(
@@ -46,8 +39,77 @@ penguins %>%
     .groups = "drop"
   ) %>%
   kbl(
-    caption = "Średnia masa ciała i długość dzioba według gatunku",
+    caption = "Średnia masa ciała oraz długość dzioba w podziale na gatunek",
     digits = 1
   ) %>%
   kable_paper(c("striped", "hover"), full_width = FALSE)
 ```
+
+## Zależność masy ciała od długości płetwy
+
+```{r}
+#| echo: false
+#| fig-cap: "Wykres rozrzutu dla masy ciała i długości płetwy (ggplot2)"
+ggplot(
+  penguins,
+  aes(x = flipper_length_mm, y = body_mass_g, color = species)
+) +
+  geom_point(na.rm = TRUE) +
+  labs(
+    x = "Długość płetwy (mm)",
+    y = "Masa ciała (g)",
+    color = "Gatunek"
+  ) +
+  theme_minimal()
+```
+
+## Wykres interaktywny (plotly)
+
+```{r}
+#| echo: false
+plot_ly(
+  penguins,
+  x = ~flipper_length_mm,
+  y = ~body_mass_g,
+  color = ~species,
+  type = "scatter",
+  mode = "markers"
+) %>%
+  layout(
+    xaxis = list(title = "Długość płetwy (mm)"),
+    yaxis = list(title = "Masa ciała (g)")
+  )
+```
+
+## Opis badanych gatunków
+
+::: columns
+::: {.column width="40%"}
+![Pingwin z Archipelagu Palmera](fig/pingwin.jpg){width=90%}
+:::
+
+::: {.column width="60%"}
+* **Adelie** – gatunek o największej liczebności w analizowanym zbiorze.
+* **Chinstrap** – gatunek wyróżniający się wąskim pasem ciemnych piór pod głową.
+* **Gentoo** – gatunek osiągający średnio największą masę ciała i długość płetwy.
+:::
+:::
+
+## Podsumowanie
+
+::: {.callout-note title="Uwagi metodologiczne"}
+Wizualizacje przygotowano z wykorzystaniem pakietu `ggplot2` [@ggplot2] na podstawie danych z pakietu `palmerpenguins` [@palmerpenguins].
+:::
+
+::: {.callout-tip title="Braki danych"}
+W obliczeniach statystycznych zastosowano argument `na.rm = TRUE` ze względu na występowanie wartości brakujących (`NA`).
+:::
+
+::: {.callout-warning title="Format wyjściowy"}
+Elementy interaktywne wygenerowane przez `plotly` zachowują pełną funkcjonalność w formacie HTML.
+:::
+
+## Literatura
+
+::: {#refs}
+:::
