@@ -9,6 +9,8 @@ navbar:
     href: about.html
   - text: License
     href: license.html
+  - text: Pingwiny
+    href: pinngwiny.html
   - text: Prezentacja
     href: pingwiny_prezentacja.html
 output:
